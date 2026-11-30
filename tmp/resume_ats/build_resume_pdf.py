@@ -27,10 +27,14 @@ def project(styles, name, stack, bullets, github, deploy, subtitle, labels):
         elements.append(Paragraph(subtitle, styles["ProjectMeta"]))
     elements.extend(Paragraph(f"- {bullet}", styles["ProjectBody"]) for bullet in bullets)
 
-    links = f"<b>{labels['github']}:</b> {link(github)}"
+    links = []
+    if github:
+        links.append(f"<b>{labels['github']}:</b> {link(github)}")
     if deploy:
-        links += f" &nbsp;&nbsp;|&nbsp;&nbsp; <b>{labels['deploy']}:</b> {link(deploy)}"
-    elements.extend([Paragraph(links, styles["Links"]), Spacer(1, 2)])
+        links.append(f"<b>{labels['deploy']}:</b> {link(deploy)}")
+    if links:
+        elements.append(Paragraph(" &nbsp;&nbsp;|&nbsp;&nbsp; ".join(links), styles["Links"]))
+    elements.append(Spacer(1, 2))
     return KeepTogether(elements)
 
 
@@ -148,17 +152,17 @@ CONTENT = {
         "role": "DESENVOLVEDOR FULL STACK",
         "summary_title": "RESUMO PROFISSIONAL",
         "summary": (
-            "Desenvolvedor Full Stack com atuação em React, TypeScript, Next.js, React Native, Node.js e Python. "
-            "Desenvolve aplicações web e mobile de ponta a ponta, com interfaces responsivas, autenticação, "
-            "persistência de dados, comunicação em tempo real e deploy. Experiência prática em plataformas "
-            "de comunidades, gestão financeira, operações de restaurantes, processamento de áudio e simuladores interativos."
+            "Desenvolvedor Full Stack com experiência em aplicações web e mobile com React e TypeScript. "
+            "Desenvolve APIs em Java/Spring Boot, C#/.NET, Node.js e Python, com autenticação, "
+            "persistência, comunicação em tempo real, testes automatizados e deploy."
         ),
         "skills_title": "COMPETÊNCIAS TÉCNICAS",
         "skills": [
-            ("Linguagens", "TypeScript, JavaScript, Python, HTML, CSS"),
+            ("Linguagens", "TypeScript, JavaScript, Java, C#, Python, HTML, CSS"),
             ("Frontend e mobile", "React, Next.js, React Native, Vite, Tailwind CSS, Framer Motion"),
-            ("Backend e dados", "Node.js, Python, FastAPI, pandas, Express.js, Supabase, PostgreSQL, MongoDB, WebSocket, Multer, FFmpeg"),
-            ("Ferramentas", "Docker, Docker Compose, Git, GitHub, Vercel, Render, Figma, Prompt Engineering"),
+            ("Backend", "Spring Boot, ASP.NET Core, Node.js, Express.js, FastAPI, WebSocket, SignalR"),
+            ("Banco de dados", "PostgreSQL, MongoDB, Supabase, IndexedDB"),
+            ("Testes e ferramentas", "JUnit 5, xUnit, Vitest, GitHub Actions, Docker, Git, Vercel, Render, Gemini API"),
         ],
         "projects_title": "PROJETOS TÉCNICOS",
         "education_title": "FORMAÇÃO",
@@ -168,33 +172,50 @@ CONTENT = {
         "labels": {"github": "GitHub", "deploy": "Deploy"},
         "projects": [
             (
+                "Altura",
+                "React, TypeScript, Java, Spring Boot, PostgreSQL",
+                [
+                    "Desenvolveu em equipe uma plataforma do Senac que usa métricas de tração para aproximar startups e investidores, com filtros de rodadas e negociação via WebSocket.",
+                ],
+                "https://github.com/kiellzz/altura",
+                "https://altura-ruby.vercel.app/",
+                None,
+            ),
+            (
+                "WORST",
+                "Next.js, TypeScript, C#, ASP.NET Core, SignalR, Gemini API",
+                [
+                    "Desenvolveu um jogo multiplayer para até oito pessoas, com salas privadas, placares via SignalR e Gemini API para avaliar respostas e desenhos.",
+                ],
+                None,
+                "https://worst.vercel.app/",
+                None,
+            ),
+            (
                 "Restaurant Flow System",
                 "React Native, React, TypeScript, Node.js, MongoDB, WebSocket",
                 [
-                    "Desenvolveu sistema para restaurantes com cardápio digital, carrinho, pagamento via Pix e acompanhamento de pedidos, além de painel administrativo para gerenciar pedidos, status e produtos.",
-                    "Usou WebSocket para atualizar o status dos pedidos em tempo real, mantendo cliente e painel sincronizados sem polling.",
+                    "Desenvolveu cardápio digital, carrinho, pagamento via Pix e painel administrativo com atualizações de pedidos em tempo real via WebSocket.",
                 ],
                 "https://github.com/kiellzz/restaurant-flow-system",
                 "https://kiellzz.github.io/restaurant-flow-system/",
                 None,
             ),
             (
-                "Projeto Rotação de Cultura",
-                "HTML, CSS, JavaScript",
+                "GoalReign",
+                "TypeScript, Vite, IndexedDB, Vitest",
                 [
-                    "Desenvolveu, em equipe de 6 pessoas, plataforma web responsiva de apoio ao planejamento de rotação de culturas, com base em resultados de quantum annealing.",
-                    "Trabalhou com branches, pull requests e code review no GitHub, com tarefas em Kanban (Taiga).",
+                    "Criou um simulador de gestão de futebol com temporadas, táticas, transferências, partidas interativas ou simuladas e salvamento local via IndexedDB.",
                 ],
-                "https://github.com/gislanysa/projeto-rotacao-cultura",
                 None,
-                "Residência Porto Digital: Faculdade Senac × Accenture | 2025",
+                "https://goalreign.vercel.app/",
+                None,
             ),
             (
                 "JoinClubs",
                 "Next.js, React, TypeScript, Supabase, Tailwind CSS",
                 [
-                    "Construiu plataforma para conectar jogadores e clubes do EA SPORTS FC, com perfis, posições, preferências e sistema de conexões e amizades, em que cada usuário escolhe deixar o contato público ou visível apenas para conexões.",
-                    "Modelou os dados no Supabase/PostgreSQL para permitir busca de jogadores e equipes por posição e preferências.",
+                    "Construiu uma plataforma que conecta jogadores e clubes do EA SPORTS FC por posições e preferências, com controle de visibilidade de contatos via Supabase.",
                 ],
                 "https://github.com/kiellzz/joinclubs-showcase",
                 "https://joinclubs.vercel.app/",
@@ -204,33 +225,30 @@ CONTENT = {
                 "EZSaldo",
                 "Node.js, Express.js, MongoDB, Python, FastAPI, pandas, Docker",
                 [
-                    "Desenvolveu aplicação financeira Full Stack com autenticação JWT, filtros, dashboards e relatórios mensais em PDF, com os serviços orquestrados via Docker Compose.",
-                    "Criou serviço Python com FastAPI e pandas para análise de dados, detecção de gastos atípicos por IQR e projeções de saldo por média móvel.",
+                    "Desenvolveu aplicação com autenticação JWT, dashboards e relatórios PDF. Criou um serviço em Python para detectar gastos atípicos por IQR e projetar saldos.",
                 ],
                 "https://github.com/kiellzz/financial-tracker",
-                "https://ezsaldo.vercel.app/",
+                "https://financial-tracker-1ky7.vercel.app/login.html",
                 None,
+            ),
+            (
+                "Projeto Rotação de Cultura",
+                "HTML, CSS, JavaScript",
+                [
+                    "Desenvolveu em equipe uma plataforma de planejamento agrícola baseada em resultados de quantum annealing, com revisão de código e Kanban no Taiga.",
+                ],
+                "https://github.com/gislanysa/projeto-rotacao-cultura",
+                None,
+                "Residência Porto Digital: Faculdade Senac × Accenture | 2025",
             ),
             (
                 "Slowed + Reverb Maker",
                 "Node.js, Express.js, JavaScript, FFmpeg, Multer",
                 [
-                    "Implementou pipeline de upload e processamento de áudio com FFmpeg e limpeza automática de arquivos.",
-                    "Exibiu progresso real de upload com XMLHttpRequest e criou pré-visualização com Web Audio API, melhorando a experiência antes do download.",
+                    "Implementou processamento de áudio com FFmpeg, progresso de upload via XMLHttpRequest, prévia com Web Audio API e limpeza automática dos arquivos.",
                 ],
                 "https://github.com/kiellzz/slowed-reverb-maker",
                 "https://slowed-reverb-maker.onrender.com/",
-                None,
-            ),
-            (
-                "Ballers",
-                "React, TypeScript, Vite",
-                [
-                    "Desenvolveu simulador de futebol com gerenciamento de cartas e motor de partidas orientado a decisões, eventos e duelos de atributos.",
-                    "Separou o motor de partidas da interface em arquitetura modular e criou testes automatizados para validar suas regras e cenários.",
-                ],
-                "https://github.com/kiellzz/ballers-game",
-                "https://ballers-game.vercel.app/",
                 None,
             ),
         ],
@@ -243,17 +261,17 @@ CONTENT = {
         "role": "FULL STACK DEVELOPER",
         "summary_title": "PROFESSIONAL SUMMARY",
         "summary": (
-            "Full Stack Developer working with React, TypeScript, Next.js, React Native, Node.js, and Python. "
-            "Builds end-to-end web and mobile applications with responsive interfaces, authentication, "
-            "data persistence, real-time communication, and deployment. Hands-on experience with community "
-            "platforms, financial management, restaurant operations, audio processing, and interactive simulators."
+            "Full Stack Developer with experience building web and mobile applications with React and TypeScript. "
+            "Develops APIs in Java/Spring Boot, C#/.NET, Node.js, and Python, with authentication, data persistence, "
+            "real-time communication, automated testing, and deployment."
         ),
         "skills_title": "TECHNICAL SKILLS",
         "skills": [
-            ("Languages", "TypeScript, JavaScript, Python, HTML, CSS"),
+            ("Languages", "TypeScript, JavaScript, Java, C#, Python, HTML, CSS"),
             ("Frontend and mobile", "React, Next.js, React Native, Vite, Tailwind CSS, Framer Motion"),
-            ("Backend and data", "Node.js, Python, FastAPI, pandas, Express.js, Supabase, PostgreSQL, MongoDB, WebSocket, Multer, FFmpeg"),
-            ("Tools", "Docker, Docker Compose, Git, GitHub, Vercel, Render, Figma, Prompt Engineering"),
+            ("Backend", "Spring Boot, ASP.NET Core, Node.js, Express.js, FastAPI, WebSocket, SignalR"),
+            ("Databases", "PostgreSQL, MongoDB, Supabase, IndexedDB"),
+            ("Testing and tools", "JUnit 5, xUnit, Vitest, GitHub Actions, Docker, Git, Vercel, Render, Gemini API"),
         ],
         "projects_title": "TECHNICAL PROJECTS",
         "education_title": "EDUCATION",
@@ -263,33 +281,50 @@ CONTENT = {
         "labels": {"github": "GitHub", "deploy": "Live"},
         "projects": [
             (
+                "Altura",
+                "React, TypeScript, Java, Spring Boot, PostgreSQL",
+                [
+                    "Co-developed a Senac capstone platform that matches startups with investors using traction metrics, with funding round filters and negotiation via WebSocket.",
+                ],
+                "https://github.com/kiellzz/altura",
+                "https://altura-ruby.vercel.app/",
+                None,
+            ),
+            (
+                "WORST",
+                "Next.js, TypeScript, C#, ASP.NET Core, SignalR, Gemini API",
+                [
+                    "Built a multiplayer party game for up to eight players, with private rooms, live scores via SignalR, and Gemini API judging for answers and drawings.",
+                ],
+                None,
+                "https://worst.vercel.app/",
+                None,
+            ),
+            (
                 "Restaurant Flow System",
                 "React Native, React, TypeScript, Node.js, MongoDB, WebSocket",
                 [
-                    "Developed a restaurant platform with a digital menu, shopping cart, Pix payments, order tracking, and an admin dashboard for managing orders, statuses, and products.",
-                    "Used WebSocket to update order statuses in real time, keeping customers and the admin dashboard synchronized without polling.",
+                    "Developed a digital menu, shopping cart, Pix payments, and an admin dashboard with real-time order updates over WebSocket.",
                 ],
                 "https://github.com/kiellzz/restaurant-flow-system",
                 "https://kiellzz.github.io/restaurant-flow-system/",
                 None,
             ),
             (
-                "Crop Rotation Project",
-                "HTML, CSS, JavaScript",
+                "GoalReign",
+                "TypeScript, Vite, IndexedDB, Vitest",
                 [
-                    "Developed, as part of a six-person team, a responsive web platform for crop rotation planning based on quantum annealing results.",
-                    "Worked with branches, pull requests, and GitHub code reviews while managing tasks through a Kanban workflow in Taiga.",
+                    "Built a football management simulator with seasons, tactics, transfers, interactive or simulated matches, and local career saves via IndexedDB.",
                 ],
-                "https://github.com/gislanysa/projeto-rotacao-cultura",
                 None,
-                "Porto Digital Technology Residency: Faculdade Senac × Accenture | 2025",
+                "https://goalreign.vercel.app/",
+                None,
             ),
             (
                 "JoinClubs",
                 "Next.js, React, TypeScript, Supabase, Tailwind CSS",
                 [
-                    "Built a platform connecting EA SPORTS FC players and clubs through profiles, positions, preferences, and a connection and friendship system where users choose whether their contact details are public or visible only to connections.",
-                    "Modeled data in Supabase/PostgreSQL to support player and club searches by position and preferences.",
+                    "Built a platform that matches EA SPORTS FC players and clubs by position and preferences, with contact visibility controls backed by Supabase.",
                 ],
                 "https://github.com/kiellzz/joinclubs-showcase",
                 "https://joinclubs.vercel.app/",
@@ -299,33 +334,30 @@ CONTENT = {
                 "EZSaldo",
                 "Node.js, Express.js, MongoDB, Python, FastAPI, pandas, Docker",
                 [
-                    "Developed a Full Stack financial application with JWT authentication, filters, dashboards, and monthly PDF reports, with services orchestrated through Docker Compose.",
-                    "Built a Python service with FastAPI and pandas for data analysis, IQR-based unusual expense detection, and moving-average balance projections.",
+                    "Developed a financial app with JWT authentication, dashboards, and PDF reports, plus a Python service for IQR-based expense detection and balance forecasts.",
                 ],
                 "https://github.com/kiellzz/financial-tracker",
-                "https://ezsaldo.vercel.app/",
+                "https://financial-tracker-1ky7.vercel.app/login.html",
                 None,
+            ),
+            (
+                "Crop Rotation Project",
+                "HTML, CSS, JavaScript",
+                [
+                    "Co-developed a crop planning platform based on quantum annealing results, with GitHub code reviews and a Kanban workflow in Taiga.",
+                ],
+                "https://github.com/gislanysa/projeto-rotacao-cultura",
+                None,
+                "Porto Digital Technology Residency: Faculdade Senac × Accenture | 2025",
             ),
             (
                 "Slowed + Reverb Maker",
                 "Node.js, Express.js, JavaScript, FFmpeg, Multer",
                 [
-                    "Implemented an audio upload and processing pipeline with FFmpeg and automatic file cleanup.",
-                    "Displayed real upload progress with XMLHttpRequest and created previews with the Web Audio API, improving the experience before download.",
+                    "Implemented FFmpeg audio processing, XMLHttpRequest upload progress, Web Audio API previews, and automatic file cleanup.",
                 ],
                 "https://github.com/kiellzz/slowed-reverb-maker",
                 "https://slowed-reverb-maker.onrender.com/",
-                None,
-            ),
-            (
-                "Ballers",
-                "React, TypeScript, Vite",
-                [
-                    "Developed a football simulator with card management and a match engine driven by player decisions, events, and attribute-based duels.",
-                    "Separated the match engine from the interface through a modular architecture and created automated tests to validate its rules and scenarios.",
-                ],
-                "https://github.com/kiellzz/ballers-game",
-                "https://ballers-game.vercel.app/",
                 None,
             ),
         ],
@@ -349,7 +381,7 @@ def build_resume(language):
         title=content["title"],
         author="Ezequiel David Borges",
         subject=content["subject"],
-        keywords="Full Stack Developer, React, TypeScript, Next.js, React Native, Node.js, Python, FastAPI, pandas, Docker, Docker Compose, Supabase, PostgreSQL, MongoDB",
+        keywords="Full Stack Developer, React, TypeScript, Next.js, Java, Spring Boot, C#, ASP.NET Core, SignalR, Node.js, Python, PostgreSQL, MongoDB, Docker",
     )
 
     story = [

@@ -1,3 +1,5 @@
+import { Database, Radio, Sparkle, type LucideIcon } from "lucide-react";
+
 type TechIconProps = {
   name: string;
   className?: string;
@@ -19,6 +21,9 @@ const techIconUrl: Record<string, string> = {
   Python: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
   Docker: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
   Java: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
+  "Spring Boot": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
+  ".NET": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg",
+  "C#": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
   "Express.js": "https://cdn.simpleicons.org/express/FFFFFF",
   PostgreSQL: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
   MongoDB: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
@@ -30,6 +35,12 @@ const techIconUrl: Record<string, string> = {
   Render: "https://cdn.simpleicons.org/render/46E3B7",
   Figma: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg",
   Canva: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg",
+};
+
+const inlineTechIcons: Record<string, { icon: LucideIcon; color: string }> = {
+  IndexedDB: { icon: Database, color: "#60a5fa" },
+  SignalR: { icon: Radio, color: "#a78bfa" },
+  "Gemini API": { icon: Sparkle, color: "#93c5fd" },
 };
 
 export default function TechIcon({ name, className = "w-3.5 h-3.5" }: TechIconProps) {
@@ -44,6 +55,14 @@ export default function TechIcon({ name, className = "w-3.5 h-3.5" }: TechIconPr
         className={`${className} object-contain shrink-0`}
       />
     );
+  }
+
+  const inlineIcon = inlineTechIcons[name];
+
+  if (inlineIcon) {
+    const { icon: Icon, color } = inlineIcon;
+
+    return <Icon aria-hidden="true" className={`${className} shrink-0`} color={color} />;
   }
 
   if (name === "WebSocket") {
